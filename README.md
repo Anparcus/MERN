@@ -1,3 +1,9 @@
+# MERN
+
+Aplicación cliente histórica basada en React y Create React App. El manifiesto declara React Router y herramientas de pruebas. Los scripts y las instrucciones originales se conservan a continuación; no se ha validado la compatibilidad actual. Revisar dependencias antes de instalar y utilizar datos de prueba.
+
+## Documentación original
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
