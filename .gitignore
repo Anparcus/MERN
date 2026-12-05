@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Vite and local environment
+/dist
+.env
+.env.*
+!.env.example

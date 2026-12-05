@@ -34,7 +34,7 @@ export default (state, action) => {
           case PROYECTO_ACTUAL:
                return {
                     ...state,
-                    proyecto: state.proyectos.filter(proyecto => proyecto.id === action.payload)
+                    proyecto: state.proyectos.some(proyecto => proyecto.id === action.payload) ? state.proyectos.filter(proyecto => proyecto.id === action.payload) : null
                }
           case ELIMINAR_PROYECTO:
                return {

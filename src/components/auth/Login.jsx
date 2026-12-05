@@ -1,22 +1,20 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
-const NuevaCuenta = () => {
+const Login = () => {
   //State para iniciar sesión
   const [usuario, guardarUsuario] = useState({
-    nombre: '',
     email: '',
     password: '',
-    confirmar: ''
   });
 
   //Extraer Usuario
-  const { nombre, email, password, confirmar } = usuario;
+  const { email, password } = usuario;
 
   const onChange = e => {
     guardarUsuario({
       ...usuario,
-      [e.target.name]: e.target.value,
+      [e.target.name]: e.target.value
     })
   }
 
@@ -26,32 +24,19 @@ const NuevaCuenta = () => {
 
     //Validar que no haya campos Vacios
 
-    //Password minimo de 6 caracteres
-
-    //Los 2 password iguales
-
     //Pasarlo al action
-  }
+  };
 
   return (
     <div className="form-usuario">
       <div className="contenedor-form sombra-dark">
-        <h1>Obtener una Cuenta</h1>
+        <h1>Iniciar Sesión</h1>
+        <p role="status">Demostración local. No hay autenticación ni registro real; no introduzcas credenciales.</p>
+        <Link to="/proyectos" className="btn btn-primario btn-block">Abrir demostración</Link>
         <form onSubmit={onSubmit}>
           <div className="campo-form">
-            <label htmlFor="nombre">Nombre</label>
-            <input
-              type="text"
-              id="nombre"
-              name="nombre"
-              placeholder="Tu Nombre"
-              value={nombre}
-              onChange={onChange}
-            />
-          </div>
-          <div className="campo-form">
             <label htmlFor="email">Email</label>
-            <input
+            <input disabled
               type="email"
               id="email"
               name="email"
@@ -62,7 +47,7 @@ const NuevaCuenta = () => {
           </div>
           <div className="campo-form">
             <label htmlFor="password">Password</label>
-            <input
+            <input disabled
               type="password"
               id="password"
               name="password"
@@ -71,32 +56,21 @@ const NuevaCuenta = () => {
               onChange={onChange}
             />
           </div>
-          <div className="campo-form">
-            <label htmlFor="confirmar">Confirmar Password</label>
-            <input
-              type="password"
-              id="confirmar"
-              name="confirmar"
-              placeholder="Repite Tu password"
-              value={confirmar}
-              onChange={onChange}
-            />
-          </div>
 
           <div className="campo-form">
-            <input
+            <input disabled
               type="submit"
               className="btn btn-primario btn-block"
-              value="Registrarme"
+              value="Iniciar Sesión"
             />
           </div>
         </form>
-        <Link to={"/"} className="enlace-cuenta">
-          Volver a Iniciar Sesíón
+        <Link to={"/nueva-cuenta"} className="enlace-cuenta">
+          Obtener Cuenta
         </Link>
       </div>
     </div>
   );
-};
+}
 
-export default NuevaCuenta;
+export default Login;

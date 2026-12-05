@@ -15,9 +15,10 @@ const FormTarea = () => {
 
      return (
           <div className="formulario">
-               <form>
+               <p role="status">Las tareas de ejemplo son de solo lectura en esta versión.</p>
+               <form onSubmit={event => event.preventDefault()}>
                     <div className="contenedor-input">
-                         <input
+                         <input disabled
                               type="text"
                               className="input-text"
                               placeholder="Nombre Tarea..."
@@ -25,7 +26,7 @@ const FormTarea = () => {
                          />
                     </div>
                     <div className="contenedor-input">
-                         <input
+                         <input disabled
                               type="submit"
                               className="btn btn-primario btn-submit btn-block"
                               value="Agregar Tarea"
