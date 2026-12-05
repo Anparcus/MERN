@@ -1,76 +1,21 @@
 # MERN
 
-Aplicación cliente histórica basada en React y Create React App. El manifiesto declara React Router y herramientas de pruebas. Los scripts y las instrucciones originales se conservan a continuación; no se ha validado la compatibilidad actual. Revisar dependencias antes de instalar y utilizar datos de prueba.
+Versión educativa histórica de la interfaz de proyectos y tareas. Esta rama es independiente de MERNTASKS-cliente y MERN-servidor: no contiene una autenticación real, una API ni persistencia en MongoDB.
 
-## Documentación original
+## Ejecución local
 
-# Getting Started with Create React App
+- Node.js 22.12+ (rama 22 LTS) o Node.js 24 LTS.
+- `npm ci`: instalación reproducible.
+- `npm start`: Vite, limitado a 127.0.0.1.
+- `npm run build`: salida estática en dist/.
+- `npm test`: compila y comprueba la demostración con un DOM simulado y sin acceso a red.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Alcance de la demostración
 
-## Available Scripts
+En las pantallas históricas de inicio de sesión y registro se indica que son ejemplos sin autenticación; los campos están deshabilitados y hay un enlace a la demostración. Se conservan los cuatro proyectos y las tareas de ejemplo originales. Se pueden seleccionar, crear y eliminar proyectos en memoria, así como consultar las tareas de cada proyecto. Las operaciones de tareas que no estaban implementadas se mantienen deshabilitadas. Los datos se reinician al recargar la aplicación. No introducir datos reales ni utilizar este prototipo como aplicación de producción.
 
-In the project directory, you can run:
+## Mantenimiento de seguridad
 
-### `npm start`
+Se sustituye Create React App 4 por Vite 7 y React 18, conservando las rutas de React Router 5, componentes, estilos y recursos locales. Se elimina el antiguo código de telemetría que no se utilizaba y las dependencias de pruebas sin pruebas asociadas; se incorpora una prueba reproducible del prototipo. Las hojas de estilos externas se sustituyen por normalize.css local y fuentes de respaldo. Se utiliza crypto.randomUUID para los proyectos de ejemplo, evitando una dependencia transitiva no declarada. Se conserva el historial y no se cambia la rama secundaria develop.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+No se ha realizado ningún despliegue. Para un cliente con autenticación y CRUD reales consultar Anparcus/MERNTASKS-cliente y Anparcus/MERN-servidor, sin reutilizar credenciales históricas.

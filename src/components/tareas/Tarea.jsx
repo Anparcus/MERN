@@ -8,14 +8,14 @@ const Tarea = ({ tarea }) => {
                <div className="estado">
                     {tarea.estado
                          ? (
-                              <button
+                              <button disabled
                                    type="button"
                                    className="completo"
                               >
                                    Completo
                               </button>
                          ) : (
-                              <button
+                              <button disabled
                                    type="button"
                                    className="incompleto"
                               >
@@ -25,12 +25,12 @@ const Tarea = ({ tarea }) => {
                     }
                </div>
                <div className="acciones">
-                    <button
+                    <button disabled
                          type="button"
                          className="btn btn-primario"
                     >Editar
                     </button>
-                    <button
+                    <button disabled
                          type="button"
                          className="btn btn-secundario"
                     >Eliminar</button>

@@ -1,12 +1,10 @@
 import React, { useReducer } from 'react';
 
-import { v4 as uuidv4 } from 'uuid';
 
 import proyectoContext from './proyectoContext';
 import proyectoReducer from './proyectoReducer';
 import {
      FORMULARIO_PROYECTO,
-     OBTENER_PROYECTOS,
      AGREGAR_PROYECTO,
      VALIDAR_FORMULARIO,
      PROYECTO_ACTUAL,
@@ -25,7 +23,7 @@ const ProyectoState = props => {
      ]
 
      const initialState = {
-          proyectos: [],
+          proyectos,
           formulario: false,
           errorformulario: false,
           proyecto: null
@@ -42,22 +40,17 @@ const ProyectoState = props => {
      }
 
      //Obtener lod proyectos
-     const obtenerProyectos = () => {
-          dispatch({
-               type: OBTENER_PROYECTOS,
-               payload: proyectos
-          })
-     }
+     const obtenerProyectos = () => {}; // Local state is initialized once, not reset on navigation.
 
 
      //Agregar nuevo proyecto
      const agregarProyecto = proyecto => {
-          proyecto.id = uuidv4();
+          const nuevo = {...proyecto, id: globalThis.crypto.randomUUID()};
 
           //insertamos el proyecto en el State
           dispatch({
                type: AGREGAR_PROYECTO,
-               payload: proyecto
+               payload: nuevo
           })
 
      }

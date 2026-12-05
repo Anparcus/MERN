@@ -30,7 +30,7 @@ const NuevoProyecto = () => {
 
 
     //Validar el proyecto
-    if (nombre === '') {
+    if (nombre.trim() === '') {
 
       mostrarError();
       return;

@@ -2,10 +2,6 @@ import React, { useReducer } from 'react';
 import TareaContext from './tareaContext';
 import TareaReducer from './tareaReducer';
 
-import {
-   TAREAS_PROYECTO
-} from '../../types';
-
 
 const TareaState = props => {
    const initialState = {
@@ -23,21 +19,13 @@ const TareaState = props => {
          { nombre: 'Elegir Plataforma', estado: true, proyectoId: 3 },
          { nombre: 'Elegir Colores', estado: false, proyectoId: 4 },
          { nombre: 'Elegir Plataforma de Pago', estado: false, proyectoId: 3 },
-      ],
+      ].map((tarea, index) => ({...tarea, id: index + 1})),
    }
 
    //crea el dispatch y state
-   const [state, dispatch] = useReducer(TareaReducer, initialState);
+   const [state] = useReducer(TareaReducer, initialState);
 
    //Crear las funciones
-
-   //Obtener las tareas de un proyecto
-   const obtenerTareas = proyectoId => {
-      dispatch({
-         tareas: TAREAS_PROYECTO,
-         payload: proyectoId
-      })
-   }
 
    return (
       <TareaContext.Provider
